@@ -1,6 +1,6 @@
 streamlit>=1.33
 pandas>=2.0
-numpy>=1.24
+numpy>=2.4.6
 yfinance>=0.2.40
 
 # Real-time Angel One SmartAPI backend (read-only data) -- optional
