@@ -1,0 +1,25 @@
+# ---- Secrets: NEVER commit ----
+.env
+.env.local
+*.key
+
+# ---- Python venv & caches ----
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# ---- Local runtime state (not source) ----
+paper_state.json
+scoreboard.json
+scan_cache.pkl
+angel_scrip_master.json
+logs/
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
