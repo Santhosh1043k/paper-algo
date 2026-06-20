@@ -5,7 +5,7 @@ yfinance>=0.2.40
 
 # Real-time Angel One SmartAPI backend (read-only data) -- optional
 smartapi-python>=1.4
-pyotp>=2.9
+pyotp>=2.10.0
 python-dotenv>=1.0
 logzero>=1.7          # SmartAPI needs these but doesn't always install them
 websocket-client>=1.7
