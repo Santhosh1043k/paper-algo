@@ -1,0 +1,57 @@
+# Free Python security + quality checks. Runs on every push/PR to main.
+#   - Bandit    : Python-specific security linter (hardcoded secrets, unsafe calls)
+#   - pip-audit : flags known CVEs in your dependencies
+#   - Ruff      : fast linter for bugs/quality (lightweight "code review")
+name: Security & Quality
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  bandit:
+    name: Bandit (Python security)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write   # so findings show in the Security tab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "bandit[sarif]"
+      - name: Run Bandit
+        # don't fail the build here; we surface findings in the Security tab instead
+        run: bandit -r . -x ./venv,./.venv -f sarif -o bandit.sarif || true
+      - name: Upload Bandit results
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: bandit.sarif
+          category: bandit
+
+  pip-audit:
+    name: pip-audit (dependency CVEs)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Audit dependencies
+        uses: pypa/gh-action-pip-audit@v1.1.0
+        with:
+          inputs: requirements.txt
+
+  ruff:
+    name: Ruff (lint / code review)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Ruff
+        uses: astral-sh/ruff-action@v3

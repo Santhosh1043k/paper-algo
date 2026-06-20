@@ -1,0 +1,14 @@
+# Dependabot — free, GitHub-native. Opens PRs to bump vulnerable/outdated deps
+# and powers the repo's Dependabot security alerts.
+version: 2
+updates:
+  - package-ecosystem: "pip"          # your Python requirements.txt
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: "github-actions"   # keep the workflow actions up to date
+    directory: "/"
+    schedule:
+      interval: "weekly"
