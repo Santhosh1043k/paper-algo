@@ -30,7 +30,7 @@ jobs:
         # don't fail the build here; we surface findings in the Security tab instead
         run: bandit -r . -x ./venv,./.venv -f sarif -o bandit.sarif || true
       - name: Upload Bandit results
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4.37.3
         with:
           sarif_file: bandit.sarif
           category: bandit
